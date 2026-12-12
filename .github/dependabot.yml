@@ -2,7 +2,7 @@
 # https://docs.github.com/en/code-security/supply-chain-security/keeping-your-dependencies-updated-automatically/configuration-options-for-dependency-updates
 #
 # Each group holds only minor and patch updates, in one PR a week. workflows/dependabot-auto-merge.yml has GitHub merge
-# the Go groups, and security updates, once the Tests workflow passes. These wait for a person:
+# the Go and pre-commit groups, and security updates, once the Tests workflow passes. These wait for a person:
 # - the github-actions group, since workflow changes get a review;
 # - major updates, which come as PRs of their own.
 #
@@ -59,3 +59,18 @@ updates:
       timezone: "America/New_York"
     cooldown:
       default-days: 14
+
+  - package-ecosystem: "pre-commit"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "05:00"
+      timezone: "America/New_York"
+    cooldown:
+      default-days: 14
+    # The shared settings (regulad/.github) delete any label they don't list.
+    labels: ["dependencies"]
+    groups:
+      pre-commit:
+        update-types: ["minor", "patch"]
